@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Website - Blog</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .nav { background: #f0f0f0; padding: 10px; margin-bottom: 20px; }
+        .nav a { margin-right: 15px; text-decoration: none; color: #0366d6; }
+        h1 { color: #333; }
+        .blog-post { margin-bottom: 30px; border-bottom: 1px solid #ddd; padding-bottom: 15px; }
+        .blog-post h3 { margin-bottom: 5px; }
+        .date { color: #666; font-size: 14px; margin-top: 0; }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <a href="index.html">Home</a>
+        <a href="blog.html">Blog</a>
+    </div>
+    
+    <h1>My Blog</h1>
+    
+    <!-- Blog posts will be listed here -->
+    <div id="blog-list">
+        <p>Loading blog posts...</p>
+    </div>
+
+    <script>
+        // This is a simple way to manage blog posts
+        // You'll add new posts here in the "posts" array
+        const posts = [
+            {
+                title: "My First Blog Post!",
+                date: "May 11, 2026",
+                content: "Welcome to my blog! This is my very first post. I'm excited to start sharing my thoughts here."
+            }
+        ];
+
+        // Display the posts
+        const blogList = document.getElementById('blog-list');
+        blogList.innerHTML = '';
+        
+        for(let post of posts) {
+            blogList.innerHTML += `
+                <div class="blog-post">
+                    <h3>${post.title}</h3>
+                    <p class="date">${post.date}</p>
+                    <p>${post.content}</p>
+                </div>
+            `;
+        }
+        
+        if(posts.length === 0) {
+            blogList.innerHTML = '<p>No blog posts yet. Check back soon!</p>';
+        }
+    </script>
+</body>
+</html>
